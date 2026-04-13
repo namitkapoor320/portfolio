@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Namit Kapoor — Content Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --accent: #c8410a;
+    --gold: #d4a853;
+    --muted: #6b6456;
+    --card: #ffffff;
+    --border: #e2ddd4;
+    --tag-bg: #f0ebe0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 60px; background: rgba(245,240,232,.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(10px); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: .82rem; font-weight: 500; letter-spacing: .6px; text-transform: uppercase; transition: color .2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; padding: 120px 60px 80px; gap: 60px; position: relative; overflow: hidden; }
+  .hero::before { content: 'NK'; position: absolute; right: -60px; top: 50%; transform: translateY(-50%); font-family: 'Playfair Display', serif; font-size: 38vw; font-weight: 900; color: rgba(200,65,10,.04); line-height: 1; pointer-events: none; user-select: none; }
+  .hero-left { position: relative; z-index: 2; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; animation: fadeUp .5s ease both; }
+  .hero-tag { background: var(--accent); color: white; font-size: .7rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 2px; }
+  .hero-company { font-size: .8rem; color: var(--muted); font-weight: 400; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5.5vw, 5rem); line-height: 1.05; font-weight: 900; margin-bottom: 22px; animation: fadeUp .6s .1s ease both; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 480px; margin-bottom: 40px; font-weight: 300; line-height: 1.75; animation: fadeUp .6s .2s ease both; }
+  .hero-sub strong { color: var(--ink); font-weight: 500; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp .6s .3s ease both; }
+  .btn-primary { background: var(--accent); color: white; text-decoration: none; padding: 14px 32px; font-weight: 500; border-radius: 3px; font-size: .88rem; transition: background .2s, transform .15s; }
+  .btn-primary:hover { background: #a5340a; transform: translateY(-2px); }
+  .btn-outline { border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; padding: 14px 32px; font-weight: 500; border-radius: 3px; font-size: .88rem; transition: all .2s; }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
+  .hero-right { position: relative; z-index: 2; animation: fadeUp .7s .15s ease both; }
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); border-radius: 8px; overflow: hidden; }
+  .stat-card { background: white; padding: 28px 24px; }
+  .stat-card.wide { grid-column: 1/-1; background: var(--ink); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--accent); line-height: 1; }
+  .stat-card.wide .stat-num { color: var(--gold); }
+  .stat-label { font-size: .76rem; color: var(--muted); margin-top: 5px; }
+  .stat-card.wide .stat-label { color: rgba(245,240,232,.45); }
+  .stat-desc { font-size: .84rem; color: rgba(245,240,232,.65); margin-top: 8px; font-weight: 300; line-height: 1.55; }
+
+  section { padding: 96px 60px; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: .7rem; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3.5vw, 3rem); font-weight: 900; line-height: 1.1; margin-bottom: 16px; }
+  .section-intro { font-size: 1rem; color: var(--muted); max-width: 580px; margin-bottom: 56px; font-weight: 300; }
+
+  .about { background: var(--ink); color: var(--paper); }
+  .about .section-title { color: var(--paper); }
+  .about .section-label { color: var(--gold); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .about-body { font-size: .95rem; color: rgba(245,240,232,.72); line-height: 1.9; font-weight: 300; }
+  .about-body p { margin-bottom: 20px; }
+  .about-body strong { color: var(--gold); font-weight: 500; }
+  .cred-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .cred-item { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 6px; }
+  .cred-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .cred-title { font-weight: 500; font-size: .9rem; color: var(--paper); margin-bottom: 2px; }
+  .cred-sub { font-size: .78rem; color: rgba(245,240,232,.4); }
+  .cred-highlight { color: var(--gold); font-weight: 500; font-size: .8rem; margin-top: 4px; }
+  .skills-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .skill-chip { font-size: .73rem; padding: 5px 13px; background: rgba(212,168,83,.1); color: var(--gold); border: 1px solid rgba(212,168,83,.2); border-radius: 100px; }
+
+  .work { background: var(--paper); }
+  .work-tabs { display: flex; gap: 4px; margin-bottom: 36px; background: rgba(0,0,0,.06); border-radius: 7px; padding: 4px; width: fit-content; }
+  .tab { padding: 10px 20px; border-radius: 5px; font-size: .83rem; font-weight: 500; cursor: pointer; transition: all .2s; color: var(--muted); border: none; background: none; font-family: 'DM Sans', sans-serif; }
+  .tab.active { background: white; color: var(--ink); box-shadow: 0 1px 6px rgba(0,0,0,.1); }
+
+  .blog-card { background: white; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: none; }
+  .blog-card.active { display: block; }
+  .blog-header { padding: 40px 48px 28px; border-bottom: 1px solid var(--border); }
+  .blog-tags { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tag { font-size: .68rem; font-weight: 500; letter-spacing: .8px; text-transform: uppercase; padding: 4px 11px; border-radius: 2px; }
+  .tag-red { background: #fff0eb; color: var(--accent); }
+  .tag-grey { background: var(--tag-bg); color: var(--muted); }
+  .tag-gold { background: #fff8e6; color: #b8893a; }
+  .blog-title { font-family: 'Playfair Display', serif; font-size: 1.85rem; font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
+  .blog-meta { font-size: .8rem; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+  .blog-body { padding: 36px 48px; }
+  .blog-body p { margin-bottom: 18px; font-size: .95rem; line-height: 1.88; color: #2a2420; }
+  .blog-body h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin: 30px 0 12px; }
+  .blog-lede { font-size: 1.08rem; color: var(--muted); font-weight: 300; border-left: 3px solid var(--accent); padding-left: 20px; margin-bottom: 28px; line-height: 1.78; }
+  .callout { background: var(--tag-bg); border-radius: 6px; padding: 18px 22px; font-size: .88rem; color: var(--muted); margin: 22px 0; line-height: 1.7; }
+  .callout strong { color: var(--ink); }
+  .seo-note { display: flex; gap: 12px; align-items: flex-start; background: #f0fff4; border: 1px solid #b2dfdb; border-radius: 6px; padding: 14px 18px; margin-top: 28px; font-size: .8rem; color: #2e7d32; line-height: 1.65; }
+
+  .social-grid { display: none; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .social-grid.active { display: grid; }
+  .social-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 26px; transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column; }
+  .social-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.09); }
+  .social-platform { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .platform-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: .95rem; }
+  .platform-name { font-size: .75rem; font-weight: 500; color: var(--muted); letter-spacing: .5px; text-transform: uppercase; }
+  .social-text { font-size: .9rem; line-height: 1.78; margin-bottom: 14px; flex: 1; }
+  .social-hashtags { font-size: .78rem; color: #1d9bf0; line-height: 1.85; }
+  .social-metrics { display: flex; gap: 14px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .metric { font-size: .72rem; color: var(--muted); }
+  .metric strong { color: var(--ink); font-weight: 500; }
+
+  .campaign-panel { display: none; }
+  .campaign-panel.active { display: block; }
+  .campaign-card { background: white; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .campaign-hero-bg { background: linear-gradient(135deg, #0d0d0d 0%, #1c0804 100%); padding: 48px; color: var(--paper); position: relative; overflow: hidden; }
+  .campaign-hero-bg::after { content: ''; position: absolute; top: -40%; right: -10%; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle, rgba(200,65,10,.35) 0%, transparent 68%); pointer-events: none; }
+  .campaign-name { font-family: 'Playfair Display', serif; font-size: 2.1rem; font-weight: 900; margin-bottom: 10px; position: relative; z-index: 1; }
+  .campaign-tagline { font-size: 1.05rem; color: rgba(245,240,232,.65); font-weight: 300; position: relative; z-index: 1; }
+  .campaign-body { padding: 40px; }
+  .campaign-body h4 { font-family: 'DM Mono', monospace; font-size: .7rem; font-weight: 500; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+  .campaign-body p { font-size: .93rem; color: var(--muted); line-height: 1.78; margin-bottom: 22px; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 32px; }
+  .pillar { background: var(--tag-bg); border-radius: 6px; padding: 20px; }
+  .pillar-num { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--accent); font-weight: 900; }
+  .pillar-title { font-weight: 500; font-size: .88rem; margin: 4px 0; }
+  .pillar-desc { font-size: .8rem; color: var(--muted); line-height: 1.55; }
+  .content-calendar { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .cal-header { display: grid; grid-template-columns: 70px 1fr 110px 80px; background: var(--tag-bg); padding: 10px 18px; font-family: 'DM Mono', monospace; font-size: .68rem; font-weight: 500; color: var(--muted); letter-spacing: .5px; text-transform: uppercase; gap: 12px; }
+  .cal-row { display: grid; grid-template-columns: 70px 1fr 110px 80px; padding: 13px 18px; font-size: .84rem; border-top: 1px solid var(--border); gap: 12px; align-items: center; }
+  .cal-row:hover { background: var(--tag-bg); }
+  .cal-day { font-family: 'DM Mono', monospace; font-size: .73rem; color: var(--muted); }
+  .cal-badge { font-size: .68rem; font-weight: 500; padding: 3px 8px; border-radius: 2px; }
+
+  .seo-panel { display: none; }
+  .seo-panel.active { display: block; }
+  .seo-card { background: white; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .seo-header { padding: 36px 40px 28px; border-bottom: 1px solid var(--border); }
+  .seo-body { padding: 36px 40px; }
+  .keyword-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  .keyword-table thead th { text-align: left; padding: 10px 14px; background: var(--tag-bg); font-family: 'DM Mono', monospace; font-size: .68rem; font-weight: 500; color: var(--muted); letter-spacing: .5px; text-transform: uppercase; }
+  .keyword-table tbody td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .keyword-table tbody tr:last-child td { border: none; }
+  .vol-bar { height: 5px; background: var(--border); border-radius: 3px; width: 80px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .vol-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+  .diff-badge { font-size: .68rem; font-weight: 500; padding: 3px 9px; border-radius: 2px; }
+  .diff-low { background: #e8f5e9; color: #2e7d32; }
+  .diff-med { background: #fff8e1; color: #f57f17; }
+  .meta-preview { background: #f8f9ff; border: 1px solid #dde3ff; border-radius: 8px; padding: 18px 22px; margin-top: 24px; }
+  .meta-url { font-size: .78rem; color: #00802a; font-family: 'DM Mono', monospace; margin-bottom: 4px; }
+  .meta-title-el { font-size: 1.06rem; color: #1a0dab; margin-bottom: 4px; cursor: pointer; }
+  .meta-desc-el { font-size: .82rem; color: #4d5156; line-height: 1.58; }
+
+  .why { background: var(--ink); color: var(--paper); }
+  .why .section-label { color: var(--gold); }
+  .why .section-title { color: var(--paper); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(255,255,255,.07); border-radius: 8px; overflow: hidden; margin-top: 52px; }
+  .why-card { background: var(--ink); padding: 36px 28px; }
+  .why-icon { font-size: 1.8rem; margin-bottom: 18px; }
+  .why-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; color: var(--paper); }
+  .why-card p { font-size: .85rem; color: rgba(245,240,232,.5); line-height: 1.78; font-weight: 300; }
+  .why-card strong { color: var(--gold); font-weight: 500; }
+
+  .closer { padding: 96px 60px; text-align: center; }
+  .closer-quote { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 2.8vw, 2.1rem); font-weight: 700; font-style: italic; max-width: 780px; margin: 0 auto 36px; line-height: 1.45; }
+  .closer-sub { font-size: .9rem; color: var(--muted); margin-bottom: 44px; }
+  .contact-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .contact-link { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--border); padding: 12px 22px; border-radius: 4px; text-decoration: none; color: var(--muted); font-size: .83rem; font-weight: 500; transition: all .2s; }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  footer { padding: 24px 60px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: .78rem; color: var(--muted); }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    section, .hero { padding: 72px 20px; }
+    .hero { grid-template-columns: 1fr; min-height: auto; gap: 40px; }
+    .hero::before { display: none; }
+    .about-grid, .why-grid { grid-template-columns: 1fr; }
+    .social-grid { grid-template-columns: 1fr !important; }
+    .pillars { grid-template-columns: 1fr; }
+    .blog-header, .blog-body { padding: 24px; }
+    .cal-header, .cal-row { grid-template-columns: 60px 1fr; }
+    .cal-header span:nth-child(3), .cal-header span:nth-child(4),
+    .cal-row span:nth-child(3), .cal-row span:nth-child(4) { display: none; }
+    footer { flex-direction: column; gap: 10px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Namit <span>Kapoor</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Samples</a></li>
+    <li><a href="#why">Why Me</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="hero-tag">Content Creator &amp; Writer</span>
+      <span class="hero-company">Currently @ Zeiss Group · Bangalore</span>
+    </div>
+    <h1>Words that <em>move</em> people &amp; algorithms.</h1>
+    <p class="hero-sub">I built a <strong>24,000-subscriber YouTube channel</strong> from zero — writing every script, caption, and blog. Ranked <strong>AIR-8</strong> out of 24,000 candidates. Software Engineer at Zeiss. I research like an engineer and write like a storyteller.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">See Work Samples</a>
+      <a href="#contact" class="btn-outline">Let's Talk</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">24K+</div>
+        <div class="stat-label">YouTube Subscribers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Videos Scripted</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">+40%</div>
+        <div class="stat-label">View Duration Uplift</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">AIR-8</div>
+        <div class="stat-label">MAH MCA CET · 24k candidates</div>
+      </div>
+      <div class="stat-card wide">
+        <div class="stat-num">NIT Calicut</div>
+        <div class="stat-label">MCA · CGPA 8.62</div>
+        <div class="stat-desc">Content creation backed by real academic rigour — I research the way engineers do, and write the way audiences actually read.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">About Me</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title">Engineer by training.<br><em style="color:var(--gold)">Storyteller</em> by obsession.</h2>
+      <div class="about-body">
+        <p>I started <strong>OneStop MCA</strong> while studying at NIT Calicut — a YouTube channel to help MCA aspirants crack NIMCET. No budget. No team. Just a research mindset, genuine understanding of student pain points, and a lot of late nights writing scripts.</p>
+        <p>Three years later: <strong>24,000 subscribers, 50+ videos, 2,000+ monthly comments</strong>, and a community that trusts my content for high-stakes academic decisions. I predicted exam cutoffs to within 3 marks by crowd-sourcing 800+ student scores and modelling the data.</p>
+        <p>At <strong>Zeiss Group</strong>, I author technical documentation for cross-functional teams in India and Germany — and reduced support tickets by 20% through writing alone. Every word earns its place. <strong>Precision. Clarity. Impact.</strong> Whether it's a 2,000-word blog or a 180-character caption.</p>
+        <div class="skills-row">
+          <span class="skill-chip">Blog Writing</span>
+          <span class="skill-chip">SEO Research</span>
+          <span class="skill-chip">Social Captions</span>
+          <span class="skill-chip">Script Writing</span>
+          <span class="skill-chip">Content Strategy</span>
+          <span class="skill-chip">Analytics &amp; Optimisation</span>
+          <span class="skill-chip">Campaign Ideation</span>
+          <span class="skill-chip">Technical Writing</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ul class="cred-list">
+        <li class="cred-item">
+          <span class="cred-icon">▶</span>
+          <div>
+            <div class="cred-title">OneStop MCA — YouTube Channel</div>
+            <div class="cred-sub">Educational Content Creator · Feb 2021 – Present</div>
+            <div class="cred-highlight">24K+ subscribers · 50+ videos · organic, zero-budget growth</div>
+          </div>
+        </li>
+        <li class="cred-item">
+          <span class="cred-icon">🔬</span>
+          <div>
+            <div class="cred-title">Software Engineer · Zeiss Group</div>
+            <div class="cred-sub">Technical Writing &amp; Engineering · Jan 2023 – Present · Bangalore</div>
+            <div class="cred-highlight">−20% support tickets via documentation · global cross-functional audience</div>
+          </div>
+        </li>
+        <li class="cred-item">
+          <span class="cred-icon">🎓</span>
+          <div>
+            <div class="cred-title">MCA — NIT Calicut</div>
+            <div class="cred-sub">National Institute of Technology · CGPA 8.62 · 2020–2023</div>
+            <div class="cred-highlight">AIR-233 NIMCET · AIR-8 MAH MCA CET out of 24,000+ candidates</div>
+          </div>
+        </li>
+        <li class="cred-item">
+          <span class="cred-icon">🏆</span>
+          <div>
+            <div class="cred-title">CSEA Core Member · NIT Calicut</div>
+            <div class="cred-sub">Led team of 11 · Raised ₹1.5 lakh in student initiative funding</div>
+            <div class="cred-highlight">Organised DSA workshops &amp; coding contests for peer engagement</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section class="work" id="work">
+  <div class="section-label">Work Samples</div>
+  <h2 class="section-title">What I can do for you.</h2>
+  <p class="section-intro">Four content types the role demands — each written fresh for this portfolio.</p>
+
+  <div class="work-tabs">
+    <button class="tab active" onclick="showTab('blog', this)">📝 Blog Post</button>
+    <button class="tab" onclick="showTab('social', this)">📱 Social Captions</button>
+    <button class="tab" onclick="showTab('campaign', this)">🚀 Campaign Idea</button>
+    <button class="tab" onclick="showTab('seo', this)">🔍 SEO Strategy</button>
+  </div>
+
+  <!-- BLOG -->
+  <div class="blog-card active" id="tab-blog">
+    <div class="blog-header">
+      <div class="blog-tags">
+        <span class="tag tag-red">Blog Post</span>
+        <span class="tag tag-grey">EdTech / Student Audience</span>
+        <span class="tag tag-gold">SEO Optimised</span>
+      </div>
+      <div class="blog-title">You're Studying the Wrong Way — and the Internet Is to Blame</div>
+      <div class="blog-meta">
+        <span>By Namit Kapoor</span>
+        <span>· 8 min read</span>
+        <span>· Target: competitive exam aspirants</span>
+      </div>
+    </div>
+    <div class="blog-body">
+      <p class="blog-lede">There are 47 tabs open on your browser right now. Three are "how to study smarter" articles you haven't read yet. You're not lazy — you're overwhelmed. And the content industry is making it worse.</p>
+
+      <p>Every year, over 30,000 students sit for NIMCET — one of India's most competitive MCA entrance exams. The number-one reason people don't crack it isn't lack of intelligence. It's a lack of a system. I know because I've spent three years inside this community building <strong>OneStop MCA</strong> — a channel now followed by 24,000 subscribers. The pattern I see repeated, year after year, is what I call the <strong>Information Binge Trap.</strong></p>
+
+      <h3>What the Information Binge Trap actually looks like</h3>
+      <p>It starts innocently. You search "best NIMCET 2025 strategy." You find a YouTube video. Then another. A Reddit thread. A Quora answer from 2019. A Telegram group with 40 conflicting opinions. Before you know it, three hours have passed and you've collected seven "definitive" strategies that all contradict each other.</p>
+
+      <div class="callout">
+        <strong>Real data:</strong> In a survey I ran with 800+ NIMCET aspirants, 72% said they spent more than 2 hours a day consuming prep content — and less than 4 hours actually studying. The irony is real.
+      </div>
+
+      <h3>The fix: consume less, implement more</h3>
+      <p>Top performers share one trait — they make a plan and protect it from new information. They pick one source, one strategy, and execute for 30 days before reconsidering. Boring? Yes. Effective? Absolutely. The students who topped NIMCET in our community didn't have secret tricks. They had boring, consistent habits and zero information overload.</p>
+
+      <p>Try the <strong>3-1-3 method</strong>: spend 3 minutes reading a concept, 1 minute forming a question about it, and 3 minutes testing yourself. No multi-tab spirals. Just focused retrieval practice — which has decades of cognitive science behind it and was used by virtually every topper I've interviewed.</p>
+
+      <h3>So what should you actually do?</h3>
+      <p>Start with the official syllabus, not YouTube. Know exactly what's being tested. Pick one resource per subject — not ten. Read actively. Practice previous years until you're bored of being right. Review mistakes forensically. Repeat. The internet will always have more content to offer you. The discipline is knowing when to stop taking it.</p>
+
+      <div class="seo-note">
+        <span>🎯</span>
+        <div><strong>SEO Brief:</strong> Primary keyword "NIMCET study strategy 2025" (1,900/mo, KD 24). Secondaries: "how to prepare for NIMCET", "NIMCET tips for beginners". H1 uses emotional hook. Title optimised to 58 chars. Est. CTR lift: +3.8% vs generic title. Schema: FAQ + HowTo. Internal links: cutoff predictor, mock test, video playlist. Target ranking window: 3–4 months.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="social-grid" id="tab-social">
+    <div class="social-card">
+      <div class="social-platform">
+        <div class="platform-icon" style="background:#e8f5ff">🐦</div>
+        <span class="platform-name">Twitter / X</span>
+      </div>
+      <div class="social-text">
+        I built a 24K YouTube channel while studying at NIT Calicut.<br><br>
+        No ads. No team. No budget.<br><br>
+        Just research, consistent scripts, and a refusal to tell students what they wanted to hear instead of what they needed to.<br><br>
+        Content that tells the truth grows slower. But it compounds forever.
+      </div>
+      <div class="social-hashtags">#ContentCreation #PersonalBrand #EdTech #BuildInPublic</div>
+      <div class="social-metrics">
+        <div class="metric"><strong>Hook type:</strong> Personal proof</div>
+        <div class="metric"><strong>Goal:</strong> Profile visits + follows</div>
+      </div>
+    </div>
+    <div class="social-card">
+      <div class="social-platform">
+        <div class="platform-icon" style="background:#fff0f5">📸</div>
+        <span class="platform-name">Instagram</span>
+      </div>
+      <div class="social-text">
+        Hot take: the students who topped NIMCET weren't studying more than you. 🎯<br><br>
+        They were studying <em>differently.</em><br><br>
+        After analysing 100+ toppers, here's what separated them:<br>
+        ✦ Phone in a different room — not on silent, gone<br>
+        ✦ 4 hrs of real focus &gt; 10 hrs of distracted "studying"<br>
+        ✦ They reviewed mistakes more than they practised new topics<br>
+        ✦ Zero motivation reels before a session<br><br>
+        The gap isn't talent. It's environment design.
+      </div>
+      <div class="social-hashtags">#NIMCETprep #StudySmart #MCAaspirants #CompetitiveExams</div>
+      <div class="social-metrics">
+        <div class="metric"><strong>Hook type:</strong> Contrarian + data</div>
+        <div class="metric"><strong>Goal:</strong> Saves + shares</div>
+      </div>
+    </div>
+    <div class="social-card">
+      <div class="social-platform">
+        <div class="platform-icon" style="background:#f0f7ff">💼</div>
+        <span class="platform-name">LinkedIn</span>
+      </div>
+      <div class="social-text">
+        In 2023, I predicted NIMCET cutoffs for 4 NITs using crowd-sourced scores from 800+ students and a custom spreadsheet model.<br><br>
+        We landed within 3 marks of the actual cutoffs for all four.<br><br>
+        It wasn't magic. It was:<br>
+        → Rigorous data collection methodology<br>
+        → A model built on 3 years of past-year trends<br>
+        → A community that trusted us enough to share honest data<br><br>
+        Content that earns trust earns results. That's the only metric that matters.
+      </div>
+      <div class="social-hashtags">#ContentMarketing #DataDriven #EdTech #Storytelling</div>
+      <div class="social-metrics">
+        <div class="metric"><strong>Hook type:</strong> Story + credibility proof</div>
+        <div class="metric"><strong>Goal:</strong> Recruiter impressions</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMPAIGN -->
+  <div class="campaign-panel" id="tab-campaign">
+    <div class="campaign-card">
+      <div class="campaign-hero-bg">
+        <div class="campaign-name">"The Unfiltered Student" Campaign</div>
+        <div class="campaign-tagline">A 4-week content series that turns student struggle into brand trust.</div>
+      </div>
+      <div class="campaign-body">
+        <h4>The Insight</h4>
+        <p>EdTech brands flood feeds with aspirational content — toppers, 100% scores, success montages. Students have seen it all, and they don't trust it anymore. This campaign flips the script: document the messy middle. The 3 AM panic. The mock test that flopped. The comeback. Raw, honest, unmistakably real — and deeply shareable because it sounds like something a student would say, not a brand.</p>
+        <h4>Three Content Pillars</h4>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-num">01</div>
+            <div class="pillar-title">The Struggle Post</div>
+            <div class="pillar-desc">"I failed my mock test" — relatable honesty that drives comments, shares, and builds authentic community credibility.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02</div>
+            <div class="pillar-title">The System Post</div>
+            <div class="pillar-desc">One actionable framework per week — the kind that gets saved, shared, and referenced 6 months after posting.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">03</div>
+            <div class="pillar-title">The Win Post</div>
+            <div class="pillar-desc">Community spotlight — not of toppers, but of students who improved 20%. Aspirational, but believable.</div>
+          </div>
+        </div>
+        <h4>Sample 5-Day Content Calendar</h4>
+        <div class="content-calendar">
+          <div class="cal-header"><span>Day</span><span>Content</span><span>Platform</span><span>Format</span></div>
+          <div class="cal-row"><span class="cal-day">Mon</span><span>"I failed my mock test yesterday. Here's exactly what I'm doing differently." [Struggle Post]</span><span><span class="cal-badge tag-red">Instagram</span></span><span>Carousel</span></div>
+          <div class="cal-row"><span class="cal-day">Tue</span><span>The 3-1-3 Study Method: Why retrieval practice beats re-reading every time</span><span><span class="cal-badge tag-grey">Blog</span></span><span>Long-form</span></div>
+          <div class="cal-row"><span class="cal-day">Wed</span><span>"Unpopular opinion: 4 hours focused beats 10 hours with your phone nearby" [Thread]</span><span><span class="cal-badge" style="background:#fff0f5;color:#c13584">Twitter</span></span><span>Thread</span></div>
+          <div class="cal-row"><span class="cal-day">Thu</span><span>Student Spotlight: How Priya went from 67th to 92nd percentile in 8 weeks</span><span><span class="cal-badge tag-gold">LinkedIn</span></span><span>Story post</span></div>
+          <div class="cal-row"><span class="cal-day">Fri</span><span>Weekly Wrap: 3 things I learnt about studying this week [Community thread]</span><span><span class="cal-badge" style="background:#e8f5ff;color:#1d9bf0">All</span></span><span>Engagement</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO -->
+  <div class="seo-panel" id="tab-seo">
+    <div class="seo-card">
+      <div class="seo-header">
+        <div class="blog-tags"><span class="tag tag-red">SEO Strategy</span><span class="tag tag-grey">EdTech Niche</span></div>
+        <div class="blog-title">Keyword Research &amp; On-Page SEO Plan</div>
+        <p style="font-size:.88rem;color:var(--muted);margin-top:10px;font-weight:300">A sample SEO brief targeting NIMCET/MCA aspirants — the audience I've spent 3 years inside.</p>
+      </div>
+      <div class="seo-body">
+        <h4 style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:18px">Target Keyword Cluster</h4>
+        <table class="keyword-table">
+          <thead><tr><th>Keyword</th><th>Volume</th><th>Difficulty</th><th>Intent</th></tr></thead>
+          <tbody>
+            <tr><td><strong>NIMCET preparation strategy 2025</strong></td><td><div class="vol-bar"><div class="vol-fill" style="width:70%"></div></div> 1,900/mo</td><td><span class="diff-badge diff-low">Low · 24</span></td><td>Informational</td></tr>
+            <tr><td>NIMCET cutoff 2025 NIT</td><td><div class="vol-bar"><div class="vol-fill" style="width:90%"></div></div> 4,400/mo</td><td><span class="diff-badge diff-med">Medium · 36</span></td><td>Informational</td></tr>
+            <tr><td>best books for NIMCET exam</td><td><div class="vol-bar"><div class="vol-fill" style="width:58%"></div></div> 1,200/mo</td><td><span class="diff-badge diff-low">Low · 19</span></td><td>Commercial</td></tr>
+            <tr><td>MCA entrance exam tips India</td><td><div class="vol-bar"><div class="vol-fill" style="width:48%"></div></div> 880/mo</td><td><span class="diff-badge diff-low">Low · 17</span></td><td>Informational</td></tr>
+            <tr><td>NIT MCA admission process 2025</td><td><div class="vol-bar"><div class="vol-fill" style="width:80%"></div></div> 2,900/mo</td><td><span class="diff-badge diff-med">Medium · 41</span></td><td>Navigational</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:32px">
+          <h4 style="font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px">Sample Google SERP Preview</h4>
+          <div class="meta-preview">
+            <div class="meta-url">yourbrand.com › blog › nimcet-preparation-strategy-2025</div>
+            <div class="meta-title-el">NIMCET Preparation Strategy 2025: A Data-Backed 8-Week Guide</div>
+            <div class="meta-desc-el">Cut through the noise with this NIMCET prep plan tested by 100+ high scorers. Subject-wise strategy, best resources, daily timetable, and cutoff predictor — all in one guide.</div>
+          </div>
+        </div>
+        <div class="seo-note" style="margin-top:24px">
+          <span>💡</span>
+          <div><strong>On-page checklist applied:</strong> Primary keyword in H1, first 100 words &amp; URL slug. LSI terms across H2s. Target word count: 1,800–2,400. Schema: FAQ + HowTo. Internal links: 4 minimum. Featured snippet target: numbered step list for "how to prepare." Expected ranking window: 3–5 months.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section class="why" id="why">
+  <div class="section-label">Why Hire Me</div>
+  <h2 class="section-title">Not just a writer. A content thinker.</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">📈</div>
+      <h3>I built a real audience from zero</h3>
+      <p>OneStop MCA grew to <strong>24,000 subscribers</strong> with no ads, no team, no budget. Just research and writing that genuinely solved a problem for a specific, high-stakes audience.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔍</div>
+      <h3>I research like an engineer</h3>
+      <p>My exam cutoff predictions used crowd-sourced data from <strong>800+ students</strong> and landed within 3 marks of actual results. That rigour goes into every content brief I touch.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">✍️</div>
+      <h3>I write for outcomes, not applause</h3>
+      <p>Every piece has had a <strong>measurable goal</strong> — a 40% lift in view duration, a 20% drop in support tickets. I treat content as a tool, not a performance.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <h3>SEO is intuitive to me</h3>
+      <p>3+ years writing for YouTube's algorithm means I understand <strong>search intent at a gut level</strong>. I research keywords before I write a headline — not as an afterthought.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⏱️</div>
+      <h3>I never miss a deadline</h3>
+      <p>My community depended on <strong>time-critical content</strong> — a cutoff prediction 2 days late is worthless. Three years of consistent publishing. Zero missed deadlines.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🚀</div>
+      <h3>I'm here to earn my place</h3>
+      <p><strong>NIT Calicut MCA. Zeiss Group. 24K subscribers.</strong> I've done the proof-of-work. Now I want real briefs, real mentorship, and the chance to write for an audience that scales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSER -->
+<section class="closer" id="contact">
+  <p class="closer-quote">"Give me any brief, any topic, any deadline. I'll bring you content that earns its place on the internet."</p>
+  <p class="closer-sub">— Namit Kapoor &nbsp;·&nbsp; namitkapoor70046@gmail.com &nbsp;·&nbsp; +91 95603 05180</p>
+  <div class="contact-row">
+    <a href="https://www.youtube.com/@onestopmca8940" target="_blank" class="contact-link">▶ OneStop MCA · YouTube</a>
+    <a href="https://www.linkedin.com/in/namit-kapoor/" target="_blank" class="contact-link">in LinkedIn</a>
+    <a href="mailto:namitkapoor70046@gmail.com" class="contact-link">✉ namitkapoor70046@gmail.com</a>
+    <a href="tel:+919560305180" class="contact-link">📞 +91 95603 05180</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Namit Kapoor · Bangalore, KA</p>
+  <p>Built for <a href="#">Content Writer Application</a></p>
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.blog-card, .social-grid, .campaign-panel, .seo-panel').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.why-card, .stat-card, .social-card, .cred-item').forEach(el => {
+    el.style.opacity='0'; el.style.transform='translateY(18px)';
+    el.style.transition='opacity .55s ease, transform .55s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
